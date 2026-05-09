@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Magnolia Boutique | Elegant Fashion & Shoes</title>
+  <!-- Google Fonts: Elegant Serif + Modern Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fefaf5;   /* soft elegant background */
+      font-family: 'Inter', sans-serif;
+      color: #2c2b28;
+      line-height: 1.4;
+    }
+
+    /* elegant container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 28px 0 20px;
+      border-bottom: 1px solid #e9e2d8;
+    }
+
+    .logo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #5a3e2b;
+      margin: 0;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #8f7a66;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3e2c1f;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-links a:hover {
+      color: #b48c5c;
+    }
+
+    /* currency badge */
+    .currency-badge {
+      background: #f3ede7;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #5a3e2b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .currency-badge i {
+      font-size: 0.7rem;
+    }
+
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e9e2d8;
+      background: white;
+      padding: 10px 18px;
+      border-radius: 40px;
+      color: #3e2c1f;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cart-button:hover {
+      transform: translateY(-1px);
+      border-color: #b48c5c;
+      color: #5a3e2b;
+    }
+    .cart-button i {
+      font-size: 1rem;
+    }
+    .login-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e9e2d8;
+      background: white;
+      padding: 10px 18px;
+      border-radius: 40px;
+      color: #3e2c1f;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .login-button:hover {
+      transform: translateY(-1px);
+      border-color: #b48c5c;
+      color: #5a3e2b;
+    }
+    .login-button i {
+      font-size: 1rem;
+    }
+    .cart-counter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      background: #b48c5c;
+      color: white;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .cart-panel {
+      position: fixed;
+      right: 20px;
+      top: 120px;
+      width: min(380px, calc(100% - 40px));
+      max-height: calc(100vh - 160px);
+      background: white;
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+      border: 1px solid #ede3dc;
+      overflow: hidden;
+      transform: translateX(420px);
+      transition: transform 0.3s ease;
+      z-index: 20;
+    }
+    .cart-panel.open {
+      transform: translateX(0);
+    }
+    .cart-panel-inner {
+      padding: 24px;
+    }
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: #2c2b28;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+    .cart-items {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 18px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .cart-item {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 20px;
+      background: #fbf6f0;
+      border: 1px solid #efe2d6;
+    }
+    .cart-item-details {
+      display: grid;
+      gap: 6px;
+    }
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: #7c6854;
+    }
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .qty-btn,
+    .remove-btn {
+      border: none;
+      background: #fff;
+      color: #5a3e2b;
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+    .qty-btn:hover,
+    .remove-btn:hover {
+      background: #f4ece3;
+    }
+    .cart-summary {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cart-summary.active {
+      display: flex;
+    }
+    .cart-summary div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #2c2b28;
+    }
+    .cart-note {
+      font-size: 0.9rem;
+      color: #7c6854;
+      line-height: 1.5;
+    }
+    .checkout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 33, 25, 0.7);
+      backdrop-filter: blur(2px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .checkout-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .checkout-modal {
+      width: min(520px, 100%);
+      background: white;
+      border-radius: 30px;
+      padding: 28px 30px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+    }
+    .checkout-modal h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #2c241a;
+    }
+    .checkout-modal p {
+      color: #6b5a4a;
+      margin-bottom: 18px;
+    }
+    .close-checkout {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      border: none;
+      background: transparent;
+      color: #7c6854;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .checkout-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: #fbf6f0;
+      margin-bottom: 18px;
+      border: 1px solid #efe2d6;
+      font-weight: 600;
+      color: #2c2b28;
+    }
+    .checkout-form-group {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .checkout-form-group label {
+      font-size: 0.9rem;
+      color: #5a3e2b;
+      font-weight: 600;
+    }
+    .checkout-form-group input,
+    .checkout-form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ded3c7;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      color: #2c2b28;
+      background: #fcfaf7;
+    }
+    .checkout-message {
+      display: none;
+      text-align: center;
+      gap: 16px;
+      padding: 20px 0;
+    }
+    .checkout-message.visible {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .checkout-message i {
+      font-size: 3rem;
+      color: #4caf50;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .payment-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #7c6854;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 20px;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero {
+        flex-direction: column;
+      }
+      .hero-text .tagline {
+        font-size: 2.5rem;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .cart-panel {
+        right: 12px;
+        top: auto;
+        bottom: 12px;
+        max-height: 60vh;
+      }
+    }
+
+    /* small button styling for product cards */
+    .product-card .btn {
+      width: 100%;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .product-card .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .empty-cart {
+      color: #8f7a66;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .checkout-form-group .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .checkout-form-group .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin: 60px 0 80px;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #2c241a;
+      margin-bottom: 1rem;
+    }
+    .hero-text p {
+      font-size: 1rem;
+      color: #6b5a4a;
+      margin-bottom: 1.8rem;
+      max-width: 460px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #5a3e2b;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #5a3e2b;
+      color: #5a3e2b;
+      margin-left: 12px;
+    }
+    .btn-outline:hover {
+      background: #5a3e2b;
+      color: white;
+    }
+    .btn:hover {
+      background-color: #3f2c1c;
+      transform: translateY(-2px);
+    }
+    .hero-image {
+      flex: 1;
+      background: #e9dfd3;
+      border-radius: 28px;
+      height: 380px;
+      background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    /* we improve placeholder with a soft CSS gradient + icon to look more boutique */
+    .hero-image::after {
+      content: "✨ new collection ✨";
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,255,240,0.85);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #5a3e2b;
+      backdrop-filter: blur(2px);
+    }
+
+    /* section titles */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin: 50px 0 28px 0;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.2px;
+      color: #2b241e;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 2px;
+      background: #b48c5c;
+      margin-top: 8px;
+    }
+
+    /* product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 32px;
+      margin-bottom: 50px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+      border: 1px solid #f1ebe5;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      border-color: #e2d5ca;
+    }
+    .product-img {
+      background-color: #f6f1eb;
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+    .product-info {
+      padding: 18px 18px 22px;
+    }
+    .product-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b48c5c;
+      font-weight: 500;
+    }
+    .product-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 6px 0 8px;
+      color: #2f281f;
+    }
+    .product-price {
+      font-weight: 600;
+      color: #5a3e2b;
+      font-size: 1.2rem;
+      margin-top: 12px;
+    }
+    .product-price small {
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: #8f7a66;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 80px;
+      background: #f5ede6;
+      padding: 48px 0 32px;
+      border-top: 1px solid #e5dbd2;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+    .footer-brand h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #4f3823;
+    }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: #7c6854;
+      margin-top: 5px;
+    }
+    .social-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: white;
+      padding: 10px 22px;
+      border-radius: 80px;
+      font-weight: 500;
+      color: #2c2b28;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      border: 1px solid #e0d4ca;
+    }
+    .social-links a i {
+      font-size: 1.2rem;
+    }
+    .social-links a:first-child i {
+      color: #1877f2;
+    }
+    .social-links a:last-child i {
+      color: #25D366;
+    }
+    .social-links a:hover {
+      background-color: #fffaf5;
+      border-color: #cbbcaa;
+      transform: translateY(-2px);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: #9b8876;
+      border-top: 1px solid #e2d6cc;
+      padding-top: 28px;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 20px;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero {
+        flex-direction: column;
+      }
+      .hero-text .tagline {
+        font-size: 2.5rem;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- elegant nav bar -->
+    <nav class="navbar">
+      <div class="logo">
+        <h1>Magnolia Boutique</h1>
+        <p>timeless elegance</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#arrivals">New Arrivals</a></li>
+        <li><a href="#clothing">Clothing</a></li>
+        <li><a href="#shoes">Shoes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="currency-badge">
+          <i class="fas fa-coins"></i> Currency: <strong>LSL · Maloti</strong>
+        </div>
+        <a href="login.html" class="login-button">
+          <i class="fas fa-user-circle"></i> Account
+        </a>
+        <button class="cart-button" id="open-cart" aria-label="Open cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-counter">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero section -->
+    <div class="hero">
+      <div class="hero-text">
+        <div class="tagline">Where grace meets <br>modern silhouette</div>
+        <p>Discover curated fashion and luxury footwear, designed for the confident individual. Every piece tells a story of elegance.</p>
+        <div>
+          <a href="#clothing" class="btn">Shop Now →</a>
+          <a href="#shoes" class="btn btn-outline">View Lookbook</a>
+        </div>
+        <div style="margin-top: 36px;">
+          <span style="font-size: 0.8rem; background: #fbf6f0; padding: 6px 14px; border-radius: 30px;">✨ Free express shipping on orders over LSL 2,500</span>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </div>
+
+    <!-- Clothing Collection -->
+    <div id="clothing">
+      <h2 class="section-title">Editor's Pick — Dresses & Tops</h2>
+      <div style="display: grid; gap: 16px; margin-bottom: 32px; max-width: 900px;">
+        <p style="font-size: 1rem; line-height: 1.8; color: #6b5a4a;">
+          At Magnolia Boutique, we curate timeless elegance for the modern woman who values quality and sophistication. Each piece in our collection is handpicked to reflect current trends while maintaining enduring style. We believe that true fashion is an investment—not just in your wardrobe, but in your confidence and self-expression.
+        </p>
+        <p style="font-size: 1rem; line-height: 1.8; color: #6b5a4a;">
+          From luxurious silk dresses to finely tailored blazers, our selections are designed for those who appreciate the finer details. Every garment has been carefully sourced from premium suppliers across Europe and the finest artisans, ensuring exceptional craftsmanship and durability. Discover pieces that transcend seasons and trends, and become the foundation of your signature style.
+        </p>
+      </div>
+      <div class="product-grid">
+        <!-- product 1 -->
+        <div class="product-card" data-id="dress-1" data-name="Magnolia Silk Midi Dress" data-price="1890" data-image="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="product-info">
+            <div class="product-category">Clothing</div>
+            <div class="product-title">Magnolia Silk Midi Dress</div>
+            <div class="product-price">LSL 500 <small>incl. tax</small></div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- product 2 -->
+        <div class="product-card" data-id="coat-1" data-name="Cashmere Blend Wrap Coat" data-price="3450" data-image="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="product-info">
+            <div class="product-category">Outerwear</div>
+            <div class="product-title">Cashmere Blend Wrap Coat</div>
+            <div class="product-price">LSL 3,450 <small>limited</small></div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- product 3 -->
+        <div class="product-card" data-id="blazer-1" data-name="Tailored Linen Blazer" data-price="2290" data-image="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="product-info">
+            <div class="product-category">Clothing</div>
+            <div class="product-title">Tailored Linen Blazer</div>
+            <div class="product-price">LSL 600</div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- product 4 -->
+        <div class="product-card" data-id="gown-1" data-name="Midnight Satin Gown" data-price="4150" data-image="https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="product-info">
+            <div class="product-category">Evening</div>
+            <div class="product-title">Midnight Satin Gown</div>
+            <div class="product-price">LSL 4,150</div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shoes Collection -->
+    <div id="shoes" style="margin-top: 20px;">
+      <h2 class="section-title">Luxury Footwear</h2>
+      <div class="product-grid">
+        <!-- shoe 1 -->
+        <div class="product-card" data-id="heels-1" data-name="Sculpted Stiletto Heels" data-price="1750" data-image="https://images.unsplash.com/photo-1512446818032-48709dfd8db4?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://img01.ztat.net/article/spp-media-p1/781ea95eea5a4f3bb90f1a8842ba9be3/989249d2195d49e7aaf22b3fef28694d.jpg?imwidth=1800&filter=packshot');"></div>
+          <div class="product-info">
+            <div class="product-category">Heels</div>
+            <div class="product-title">adidas Performance</div>
+            <div class="product-price">LSL 1,550</div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- shoe 2 -->
+        <div class="product-card" data-id="loafers-1" data-name="NIKE Court Vision " data-price="2100" data-image="https://images.unsplash.com/photo-1519741494672-98b5a58c87f1?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://www.citysport.it/sync/foto/P24---nike---DH2987101_1_D.JPG');"></div>
+          <div class="product-info">
+            <div class="product-category">Loafers</div>
+            <div class="product-title">NIKE Court Vision </div>
+            <div class="product-price">LSL 1,500</div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- shoe 3 -->
+        <div class="product-card" data-id="boots-1" data-name="Suede Ankle Boots" data-price="2550" data-image="https://images.unsplash.com/photo-1528701800487-276864f4f15b?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://d2ob0iztsaxy5v.cloudfront.net/product/198088/1980884150m4_zm.jpg');"></div>
+          <div class="product-info">
+            <div class="product-category">Boots</div>
+            <div class="product-title">Womens Dark Green PUMA Suede </div>
+            <div class="product-price">LSL 1,050</div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+        <!-- shoe 4 -->
+        <div class="product-card" data-id="flats-1" data-name="Embellished Ballet Flats" data-price="1390" data-image="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="product-info">
+            <div class="product-category">Flats</div>
+            <div class="product-title">Embellished Ballet Flats</div>
+            <div class="product-price">LSL 1,390</div>
+            <button class="btn add-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- small banner elegance -->
+    <div style="background: #fcf8f3; border-radius: 40px; padding: 28px 32px; margin: 60px 0 20px; text-align: center; border: 1px solid #efe2d6;">
+      <p style="font-family: 'Cormorant Garamond'; font-size: 1.4rem; font-weight: 500;">"Style is a way to say who you are without having to speak"</p>
+      <p style="margin-top: 8px; color:#8f7a66;">— Discover the new spring edit, now available in Maloti (LSL)</p>
+    </div>
+  </div>
+
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-panel-inner">
+      <div class="cart-header">
+        <span>Your Cart</span>
+        <button class="close-checkout" id="close-cart"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items">
+        <p class="empty-cart">Your bag is currently empty. Add a product to begin.</p>
+      </div>
+      <div class="cart-summary">
+        <div><span>Order total</span><span class="cart-total-value">LSL 0</span></div>
+        <button class="btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+      </div>
+      <p class="cart-note">Click Add to Cart on products, then review your order. Payment is simulated in this demo.</p>
+    </div>
+  </div>
+
+  <div class="checkout-overlay" id="checkout-overlay">
+    <div class="checkout-modal">
+      <button class="close-checkout" id="close-checkout"><i class="fas fa-times"></i></button>
+      <h2>Secure Checkout</h2>
+      <p class="checkout-subtitle">Review your order, enter buyer details, and confirm payment.</p>
+      <div class="checkout-summary">
+        <span>Total</span>
+        <strong id="checkout-total">LSL 0</strong>
+      </div>
+      <form id="checkout-form" class="checkout-form-group">
+        <div class="checkout-form-group two-column">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="checkout-form-group">
+          <label for="address">Shipping address</label>
+          <textarea id="address" name="address" rows="3" placeholder="Street address, city, country"></textarea>
+        </div>
+        <label for="card">Card number</label>
+        <input type="text" id="card" name="card" placeholder="1234 5678 9012 3456" required>
+        <button class="btn" type="submit">Pay LSL <span id="checkout-total-button">0</span></button>
+      </form>
+      <div class="checkout-message" id="checkout-message">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <h3>Payment completed</h3>
+          <p>Thank you for your order. A confirmation email will be sent shortly.</p>
+        </div>
+      </div>
+      <p class="payment-note">This demo simulates a secure checkout flow for a static website. No real payment is processed.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER with Facebook link and WhatsApp link -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Magnolia Boutique</h3>
+          <p>Elevated essentials • Lesotho & worldwide shipping</p>
+          <p style="margin-top: 12px;"><i class="fas fa-map-marker-alt"></i> Maseru • Currency: Lesotho Maloti (LSL)</p>
+        </div>
+        <div class="social-links">
+          <!-- Facebook link (opens new window) -->
+          <a href="https://www.facebook.com/magnoliaboutique" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+          <!-- WhatsApp link (click to chat / number placeholder, replace with actual number) -->
+          <a href="https://wa.me/26612345678?text=Hello%20Magnolia%20Boutique%2C%20I'm%20interested%20in%20your%20collection!" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 Magnolia Boutique — Elegant fashion & footwear. All prices in Lesotho Maloti (LSL). 
+        <br>Designed with elegance for the modern connoisseur.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cart = [];
+    const cartPanel = document.getElementById('cart-panel');
+    const cartCounter = document.querySelector('.cart-counter');
+    const cartItemsContainer = document.querySelector('.cart-items');
+    const cartTotalValue = document.querySelector('.cart-total-value');
+    const cartSummary = document.querySelector('.cart-summary');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const openCartBtn = document.getElementById('open-cart');
+    const closeCartBtn = document.getElementById('close-cart');
+    const checkoutOverlay = document.getElementById('checkout-overlay');
+    const closeCheckoutBtn = document.getElementById('close-checkout');
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutTotal = document.getElementById('checkout-total');
+    const checkoutTotalButton = document.getElementById('checkout-total-button');
+    const checkoutMessage = document.getElementById('checkout-message');
+
+    function formatPrice(value) {
+      return `LSL ${value.toFixed(0)}`;
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCounter.textContent = count;
+    }
+
+    function updateCartSummary() {
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartTotalValue.textContent = formatPrice(total);
+      checkoutTotal.textContent = total.toFixed(0);
+      checkoutTotalButton.textContent = total.toFixed(0);
+    }
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="empty-cart">Your bag is currently empty. Add a product to begin.</p>';
+        cartSummary.classList.remove('active');
+        checkoutBtn.disabled = true;
+        updateCartSummary();
+        return;
+      }
+
+      cartSummary.classList.add('active');
+      checkoutBtn.disabled = false;
+
+      cart.forEach(item => {
+        const itemRow = document.createElement('div');
+        itemRow.className = 'cart-item';
+        itemRow.innerHTML = `
+          <div class="cart-item-details">
+            <div><strong>${item.name}</strong></div>
+            <div class="cart-item-meta">${formatPrice(item.price)} × ${item.quantity}</div>
+          </div>
+          <div class="cart-item-actions">
+            <button class="qty-btn" data-id="${item.id}" data-action="decrease">−</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn" data-id="${item.id}" data-action="increase">+</button>
+            <button class="remove-btn" data-id="${item.id}">Remove</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(itemRow);
+      });
+
+      updateCartSummary();
+
+      cartItemsContainer.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', handleQty));
+      cartItemsContainer.querySelectorAll('.remove-btn').forEach(btn => btn.addEventListener('click', handleRemove));
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      updateCartCount();
+      renderCart();
+    }
+
+    function handleQty(event) {
+      const id = event.target.dataset.id;
+      const action = event.target.dataset.action;
+      const item = cart.find(item => item.id === id);
+      if (!item) return;
+      item.quantity += action === 'increase' ? 1 : -1;
+      if (item.quantity <= 0) {
+        cart.splice(cart.indexOf(item), 1);
+      }
+      updateCartCount();
+      renderCart();
+    }
+
+    function handleRemove(event) {
+      const id = event.target.dataset.id;
+      const index = cart.findIndex(item => item.id === id);
+      if (index !== -1) {
+        cart.splice(index, 1);
+      }
+      updateCartCount();
+      renderCart();
+    }
+
+    function toggleCartPanel() {
+      cartPanel.classList.toggle('open');
+    }
+
+    function openCheckout() {
+      checkoutOverlay.classList.add('visible');
+    }
+
+    function closeCheckout() {
+      checkoutOverlay.classList.remove('visible');
+      checkoutMessage.classList.remove('visible');
+      checkoutForm.classList.remove('hidden');
+      checkoutForm.reset();
+    }
+
+    function attachProductButtons() {
+      document.querySelectorAll('.add-cart-btn').forEach(btn => {
+        btn.addEventListener('click', event => {
+          const card = event.target.closest('.product-card');
+          addToCart({
+            id: card.dataset.id,
+            name: card.dataset.name,
+            price: parseFloat(card.dataset.price),
+            image: card.dataset.image
+          });
+          if (!cartPanel.classList.contains('open')) {
+            cartPanel.classList.add('open');
+          }
+        });
+      });
+    }
+
+    checkoutForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (cart.length === 0) return;
+      const name = checkoutForm.name.value.trim();
+      const email = checkoutForm.email.value.trim();
+      if (!name || !email) {
+        alert('Please enter your name and email to complete checkout.');
+        return;
+      }
+      checkoutForm.classList.add('hidden');
+      checkoutMessage.classList.add('visible');
+      cart.length = 0;
+      updateCartCount();
+      renderCart();
+    });
+
+    openCartBtn.addEventListener('click', toggleCartPanel);
+    closeCartBtn.addEventListener('click', toggleCartPanel);
+    checkoutBtn.addEventListener('click', openCheckout);
+    closeCheckoutBtn.addEventListener('click', closeCheckout);
+    checkoutOverlay.addEventListener('click', event => {
+      if (event.target === checkoutOverlay) {
+        closeCheckout();
+      }
+    });
+
+    attachProductButtons();
+    updateCartCount();
+    renderCart();
+  </script>
+</body>
+</html>
+```
